@@ -1,0 +1,66 @@
+//Comando para crear proyecto Laravel con composer:
+// composer create-project laravel/laravel nombre_proyecto
+
+// Iniciar servidor de desarrollo:
+// php artisan serve
+
+// Archivo de entorno:
+// Copiar .env.example -> .env y configurar DB
+// php artisan key:generate
+
+// Migraciones y base de datos:
+// php artisan migrate
+// php artisan migrate:fresh --seed
+// php artisan make:migration create_usuarios_table
+// php artisan make:seeder UserSeeder
+
+// Controladores y rutas:
+// php artisan make:controller UsuarioController
+// php artisan make:controller UsuarioController --resource
+// Rutas: routes/web.php (web) y routes/api.php (api)
+
+// Modelos:
+// php artisan make:model Usuario
+// php artisan make:model Usuario -m (crea migración)
+
+// Vistas (Blade):
+// resources/views
+
+// Cosas a tener en cuenta en un MVC:
+// - Modelo: lógica de datos y reglas de negocio
+// - Vista: presentación (HTML/Blade)
+// - Controlador: coordina datos entre Modelo y Vista
+// - Separación de responsabilidades
+
+// Configuración de BD en .env (ejemplo MySQL):
+// DB_CONNECTION=mysql
+// DB_HOST=127.0.0.1
+// DB_PORT=3306
+// DB_DATABASE=mi_base
+// DB_USERNAME=root
+// DB_PASSWORD=
+
+// CRUD básico (rutas resource):
+// index, create, store, show, edit, update, destroy
+
+// Validación rápida en controlador:
+// $request->validate([
+//   'nombre' => 'required|string|max:255',
+//   'email' => 'required|email|unique:usuarios,email'
+// ]);
+
+// Eloquent básico:
+// Usuario::all();
+// Usuario::find($id);
+// Usuario::create([...]);
+// $usuario->update([...]);
+// $usuario->delete();
+
+// Relación uno a muchos (ejemplo):
+// En Usuario: public function posts(){ return $this->hasMany(Post::class); }
+// En Post: public function usuario(){ return $this->belongsTo(Usuario::class); }
+
+// Comandos útiles:
+// php artisan route:list
+// php artisan make:request StoreUsuarioRequest
+// php artisan make:middleware CheckRole
